@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Months - Love Quest</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #170f2d;
+  color: #fff2ce;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.game {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 25px 15px;
+  background: linear-gradient(
+    #17102f,
+    #382052,
+    #532b65
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  overflow: hidden;
+}
+
+.moon {
+  font-size: 48px;
+  text-align: right;
+  padding-right: 35px;
+}
+
+.subtitle {
+  color: #ffd65a;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(23px, 7vw, 34px);
+  line-height: 1.6;
+  color: #fff;
+  text-shadow: 3px 4px #e94b80;
+  margin: 12px 0;
+}
+
+canvas {
+  width: 100%;
+  image-rendering: pixelated;
+  margin: 15px auto;
+}
+
+button {
+  background: #24153e;
+  border: 3px solid #ffe7a5;
+  color: #ffe7a5;
+  padding: 17px;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px #d94e83;
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.message {
+  display: none;
+  background: #211439;
+  border: 2px solid #ffd65a;
+  padding: 20px;
+  line-height: 2;
+  margin: 12px 0;
+}
+
+.hint {
+  font-size: 11px;
+  background: #211439;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+  <div>
+    <div class="moon">☾</div>
+    <p class="subtitle">★ LA AVENTURA ★</p>
+
+    <h1>5 MONTHS<br>LOVE QUEST</h1>
+
+    <p>Una aventura para Bonito ♡</p>
+  </div>
+
+  <canvas id="scene"
+          width="320"
+          height="210"></canvas>
+
+  <div id="intro" class="message">
+    <h2>¡HOLA, LUIS ADRIAN! ♥</h2>
+    Tu aventura por nuestros cinco meses
+    está a punto de comenzar.
+
+    <p>¿Estás listo para jugar?</p>
+
+    <p>★ 5 NIVELES ★</p>
+  </div>
+
+  <button id="start" onclick="startGame()">
+    ▶ PRESS START
+  </button>
+
+  <p class="hint">
+    ♡ Una pequeña aventura hecha con amor ♡
+  </p>
+
+</main>
+
+<script>
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+
+function rect(x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+
+function drawScene() {
+  // Fondo
+  rect(0,0,320,210,"#321b4d");
+
+  // Estrellas
+  const stars = [
+    [25,20],[80,45],[150,15],[230,55],
+    [290,25],[45,100],[180,85],[270,110]
+  ];
+
+  stars.forEach(([x,y]) => {
+    rect(x,y,3,3,"#ffe6a0");
+  });
+
+  // Luna
+  rect(255,20,25,25,"#fff0a8");
+  rect(265,15,20,25,"#321b4d");
+
+  // Edificios
+  rect(0,125,65,85,"#201436");
+  rect(70,105,65,105,"#24163d");
+  rect(140,130,55,80,"#201436");
+  rect(200,95,60,115,"#24163d");
+  rect(265,120,55,90,"#201436");
+
+  // Ventanas
+  for(let x=10;x<320;x+=35) {
+    for(let y=140;y<195;y+=17) {
+      rect(x,y,5,7,"#ffd36f");
+    }
+  }
+
+  // Suelo
+  rect(0,202,320,8,"#75416f");
+
+  // Luadri - personaje provisional
+  // Cabello
+  rect(145,105,32,16,"#30202a");
+  rect(141,113,40,8,"#30202a");
+
+  // Cara
+  rect(149,117,28,24,"#edb78d");
+
+  // Cabello lateral
+  rect(141,120,8,18,"#30202a");
+  rect(177,120,6,16,"#30202a");
+
+  // Ojos
+  rect(153,127,4,4,"#30202a");
+  rect(168,127,4,4,"#30202a");
+
+  // Playera
+  rect(145,143,36,28,"#7956d8");
+  rect(137,147,8,18,"#7956d8");
+  rect(181,147,8,18,"#7956d8");
+
+  // Piernas
+  rect(149,171,10,19,"#28203b");
+  rect(168,171,10,19,"#28203b");
+
+  // Zapatos
+  rect(145,188,15,5,"#17102b");
+  rect(166,188,15,5,"#17102b");
+
+  // Corazón
+  rect(190,100,6,6,"#ff5686");
+  rect(202,100,6,6,"#ff5686");
+  rect(196,106,6,6,"#ff5686");
+  rect(196,112,6,4,"#ff5686");
+}
+
+drawScene();
+
+function startGame() {
+  document.getElementById("intro").style.display = "block";
+  document.getElementById("start").style.display = "none";
+}
+</script>
+
+</body>
+</html>
