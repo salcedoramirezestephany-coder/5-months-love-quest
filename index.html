@@ -4,225 +4,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5 Months - Love Quest</title>
-
+<title>5 meses de Luisitoo y Fany</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #170f2d;
-  color: #fff2ce;
+  background: #160e29;
+  color: white;
   font-family: monospace;
+  text-align: center;
+  overflow-x: hidden;
+}
+h1 { color: #f6b8ed; font-size: 27px; }
+p { color: #e6d7ff; }
+.screen { padding: 20px 12px; }
+#cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#21143e, #56366f, #171029);
+}
+#cover h1 { font-size: 35px; }
+#cover h2 { color: #ffd0f0; font-size: 25px; }
+.small { font-size: 13px; color: #e7c8f8; }
+button {
+  font-family: monospace;
+  font-weight: bold;
+  border: 3px solid #f5c8ff;
+  background: #784b9c;
+  color: white;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: none;
+}
+#start { margin-top: 25px; }
+#gameScreen { display: none; }
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 12px auto;
+  border: 3px solid #d7a7f5;
+  border-radius: 8px;
+  background: #24163d;
+  image-rendering: pixelated;
+}
+.controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
+  gap: 14px;
+  max-width: 400px;
+  margin: 18px auto;
 }
-
-.game {
-  width: 100%;
-  max-width: 480px;
-  min-height: 100vh;
-  padding: 25px 15px;
-  background: linear-gradient(
-    #17102f,
-    #382052,
-    #532b65
-  );
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  overflow: hidden;
+.controls button {
+  width: 85px;
+  height: 68px;
+  font-size: 25px;
+  padding: 5px;
 }
-
-.moon {
-  font-size: 48px;
-  text-align: right;
-  padding-right: 35px;
-}
-
-.subtitle {
-  color: #ffd65a;
-  letter-spacing: 4px;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: clamp(23px, 7vw, 34px);
-  line-height: 1.6;
-  color: #fff;
-  text-shadow: 3px 4px #e94b80;
-  margin: 12px 0;
-}
-
-canvas {
-  width: 100%;
-  image-rendering: pixelated;
-  margin: 15px auto;
-}
-
-button {
-  background: #24153e;
-  border: 3px solid #ffe7a5;
-  color: #ffe7a5;
-  padding: 17px;
-  font-family: monospace;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 4px 4px #d94e83;
-}
-
-button:active {
-  transform: translate(3px, 3px);
-  box-shadow: none;
-}
-
-.message {
-  display: none;
-  background: #211439;
-  border: 2px solid #ffd65a;
-  padding: 20px;
-  line-height: 2;
-  margin: 12px 0;
-}
-
-.hint {
-  font-size: 11px;
-  background: #211439;
-  padding: 10px;
-}
+#message { min-height: 28px; color: #ffd0f0; }
+#win { display: none; padding: 30px 15px; }
 </style>
 </head>
-
 <body>
 
-<main class="game">
+<section id="cover" class="screen">
+  <p>✦ ✧ ✦</p>
+  <h1>La aventura</h1>
+  <h2>5 meses de :<br>Luisitoo y Fany</h2>
+  <p class="small">Un jueguito para bonito</p>
+  <button id="start" onclick="startGame()">PRESS START ♥</button>
+  <p class="small">Una aventura hecha con amor</p>
+</section>
 
-  <div>
-    <div class="moon">☾</div>
-    <p class="subtitle">★ LA AVENTURA ★</p>
+<section id="gameScreen" class="screen">
+  <h1>Nivel 1: Nuestra aventura</h1>
+  <p>¡Vamos, Luisito! Esquiva los obstáculos.</p>
+  <canvas id="game" width="320" height="210"></canvas>
+  <p id="message">Llega hasta la puerta para avanzar 💜</p>
 
-    <h1>5 meses de:<br>Luisito y Fany</h1>
-
-    <p>Un jueguito para Bonito ♡</p>
+  <div class="controls">
+    <button id="left">◀</button>
+    <button id="right">▶</button>
+    <button id="jump">▲</button>
   </div>
+  <p class="small">Mantén presionadas las flechas para moverte.</p>
+</section>
 
-  <canvas id="scene"
-          width="320"
-          height="210"></canvas>
-
-  <div id="intro" class="message">
-    <h2>¡HOLA, LUIS ADRIAN! ♥</h2>
-    Tu aventura por nuestros cinco meses
-    está a punto de comenzar.
-
-    <p>¿Estás listo para jugar?</p>
-
-    <p>★ 5 NIVELES ★</p>
-  </div>
-
-  <button id="start" onclick="startGame()">
-    ▶ PRESS START
-  </button>
-
-  <p class="hint">
-    ♡ Una pequeña aventura hecha con amor ♡
-  </p>
-
-</main>
+<section id="win" class="screen">
+  <h1>¡LO LOGRASTE! 💜</h1>
+  <p>¡Luisito llegó al final del primer nivel!</p>
+  <p>Un paso más en nuestra aventura juntos.</p>
+  <button onclick="location.reload()">VOLVER A JUGAR</button>
+</section>
 
 <script>
-const canvas = document.getElementById("scene");
+const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
-function rect(x,y,w,h,color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x,y,w,h);
+let player, obstacles, keys, playing, frame;
+
+function startGame() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("win").style.display = "none";
+  resetGame();
 }
 
-function drawScene() {
-  // Fondo
-  rect(0,0,320,210,"#321b4d");
+function resetGame() {
+  player = { x: 22, y: 155, w: 17, h: 25, vy: 0, grounded: true };
+  obstacles = [
+    {x: 105, y: 178, w: 17, h: 22},
+    {x: 185, y: 163, w: 20, h: 37},
+    {x: 265, y: 178, w: 18, h: 22}
+  ];
+  keys = { left: false, right: false };
+  playing = true;
+  frame = 0;
+  document.getElementById("message").textContent =
+    "Llega hasta la puerta para avanzar 💜";
+  loop();
+}
+
+function drawBackground() {
+  ctx.fillStyle = "#24163d";
+  ctx.fillRect(0, 0, 320, 210);
 
   // Estrellas
-  const stars = [
-    [25,20],[80,45],[150,15],[230,55],
-    [290,25],[45,100],[180,85],[270,110]
-  ];
-
-  stars.forEach(([x,y]) => {
-    rect(x,y,3,3,"#ffe6a0");
-  });
+  ctx.fillStyle = "#fff0c7";
+  for (let i = 0; i < 25; i++) {
+    let x = (i * 47 + 20) % 320;
+    let y = (i * 29 + 12) % 115;
+    ctx.fillRect(x, y, 2, 2);
+  }
 
   // Luna
-  rect(255,20,25,25,"#fff0a8");
-  rect(265,15,20,25,"#321b4d");
+  ctx.fillStyle = "#f7d8ff";
+  ctx.fillRect(264, 25, 20, 20);
+  ctx.fillStyle = "#24163d";
+  ctx.fillRect(272, 20, 17, 17);
 
   // Edificios
-  rect(0,125,65,85,"#201436");
-  rect(70,105,65,105,"#24163d");
-  rect(140,130,55,80,"#201436");
-  rect(200,95,60,115,"#24163d");
-  rect(265,120,55,90,"#201436");
+  ctx.fillStyle = "#392451";
+  ctx.fillRect(0, 105, 45, 65);
+  ctx.fillRect(48, 125, 40, 45);
+  ctx.fillRect(235, 115, 38, 55);
+  ctx.fillRect(278, 95, 42, 75);
 
-  // Ventanas
-  for(let x=10;x<320;x+=35) {
-    for(let y=140;y<195;y+=17) {
-      rect(x,y,5,7,"#ffd36f");
-    }
+  ctx.fillStyle = "#f4ca8a";
+  for(let x=8; x<40; x+=14) {
+    ctx.fillRect(x, 117, 5, 7);
+    ctx.fillRect(x, 140, 5, 7);
+  }
+  for(let x=285; x<315; x+=14) {
+    ctx.fillRect(x, 108, 5, 7);
+    ctx.fillRect(x, 135, 5, 7);
   }
 
   // Suelo
-  rect(0,202,320,8,"#75416f");
+  ctx.fillStyle = "#75518b";
+  ctx.fillRect(0, 180, 320, 30);
+  ctx.fillStyle = "#bd8dd0";
+  ctx.fillRect(0, 180, 320, 4);
 
-  // Luadri - personaje provisional
+  // Puerta final
+  ctx.fillStyle = "#f2b6ec";
+  ctx.fillRect(291, 145, 19, 35);
+  ctx.fillStyle = "#4a2867";
+  ctx.fillRect(295, 150, 11, 30);
+  ctx.fillStyle = "#ffe5a8";
+  ctx.fillRect(302, 164, 2, 3);
+}
+
+function drawPlayer() {
+  let x = Math.round(player.x);
+  let y = Math.round(player.y);
+
   // Cabello
-  rect(145,105,32,16,"#30202a");
-  rect(141,113,40,8,"#30202a");
+  ctx.fillStyle = "#302039";
+  ctx.fillRect(x+3, y, 12, 6);
+  ctx.fillRect(x+1, y+4, 4, 5);
 
   // Cara
-  rect(149,117,28,24,"#edb78d");
+  ctx.fillStyle = "#f0bd9e";
+  ctx.fillRect(x+4, y+5, 10, 8);
 
-  // Cabello lateral
-  rect(141,120,8,18,"#30202a");
-  rect(177,120,6,16,"#30202a");
-
-  // Ojos
-  rect(153,127,4,4,"#30202a");
-  rect(168,127,4,4,"#30202a");
-
-  // Playera
-  rect(145,143,36,28,"#7956d8");
-  rect(137,147,8,18,"#7956d8");
-  rect(181,147,8,18,"#7956d8");
+  // Cuerpo
+  ctx.fillStyle = "#8c65bd";
+  ctx.fillRect(x+3, y+13, 12, 8);
 
   // Piernas
-  rect(149,171,10,19,"#28203b");
-  rect(168,171,10,19,"#28203b");
+  ctx.fillStyle = "#29233c";
+  ctx.fillRect(x+4, y+21, 4, 4);
+  ctx.fillRect(x+11, y+21, 4, 4);
 
-  // Zapatos
-  rect(145,188,15,5,"#17102b");
-  rect(166,188,15,5,"#17102b");
-
-  // Corazón
-  rect(190,100,6,6,"#ff5686");
-  rect(202,100,6,6,"#ff5686");
-  rect(196,106,6,6,"#ff5686");
-  rect(196,112,6,4,"#ff5686");
+  // Ojos
+  ctx.fillStyle = "#21152c";
+  ctx.fillRect(x+6, y+8, 2, 2);
+  ctx.fillRect(x+11, y+8, 2, 2);
 }
 
-drawScene();
+function loop() {
+  if (!playing) return;
 
-function startGame() {
-  document.getElementById("intro").style.display = "block";
-  document.getElementById("start").style.display = "none";
+  frame++;
+  drawBackground();
+
+  if (keys.left) player.x -= 2;
+  if (keys.right) player.x += 2;
+
+  player.x = Math.max(0, Math.min(303, player.x));
+
+  player.vy += 0.35;
+  player.y += player.vy;
+
+  if (player.y + player.h >= 180) {
+    player.y = 180 - player.h;
+    player.vy = 0;
+    player.grounded = true;
+  }
+
+  // Obstáculos
+  ctx.fillStyle = "#e8a5ed";
+  obstacles.forEach(o => {
+    ctx.fillRect(o.x, o.y, o.w, o.h);
+    ctx.fillStyle = "#f8d5ff";
+    ctx.fillRect(o.x+4, o.y+4, 4, 4);
+    ctx.fillStyle = "#e8a5ed";
+
+    if (
+      player.x + player.w > o.x &&
+      player.x < o.x + o.w &&
+      player.y + player.h > o.y &&
+      player.y < o.y + o.h
+    ) {
+      document.getElementById("message").textContent =
+        "¡Uy! Intenta saltar el obstáculo 💗";
+      player.x = Math.max(0, player.x - 3);
+    }
+  });
+
+  // Dibujar personaje
+  drawPlayer();
+
+  if (player.x > 282) {
+    playing = false;
+    document.getElementById("gameScreen").style.display = "none";
+    document.getElementById("win").style.display = "block";
+    return;
+  }
+
+  requestAnimationFrame(loop);
 }
+
+function jump() {
+  if (playing && player && player.grounded) {
+    player.vy = -7;
+    player.grounded = false;
+  }
+}
+
+function bindButton(id, action) {
+  const button = document.getElementById(id);
+  button.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    action(true);
+  });
+  button.addEventListener("pointerup", e => {
+    e.preventDefault();
+    action(false);
+  });
+  button.addEventListener("pointerleave", () => action(false));
+  button.addEventListener("pointercancel", () => action(false));
+}
+
+bindButton("left", v => keys.left = v);
+bindButton("right", v => keys.right = v);
+document.getElementById("jump").addEventListener("pointerdown", e => {
+  e.preventDefault();
+  jump();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") keys.left = true;
+  if (e.key === "ArrowRight") keys.right = true;
+  if (e.key === " " || e.key === "ArrowUp") jump();
+});
+document.addEventListener("keyup", e => {
+  if (e.key === "ArrowLeft") keys.left = false;
+  if (e.key === "ArrowRight") keys.right = false;
+});
 </script>
-
 </body>
 </html>
